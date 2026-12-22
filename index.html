@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="personal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matías Mieres · Senior Software Engineer</title>
+<meta name="description" content="Senior Software Engineer. My work experience and the projects I have built.">
+<meta name="theme-color" content="#050807">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Matías Mieres · Senior Software Engineer">
+<meta property="og:description" content="Senior Software Engineer. My work experience and the projects I have built.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050807'/%3E%3Cpath d='M14 48V17l18 20 18-20v31' fill='none' stroke='%2339ff88' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* One palette per chapter; @property lets the colors fade between them */
+@property --accent{syntax:"<color>";inherits:true;initial-value:#39ff88}
+@property --accent-hi{syntax:"<color>";inherits:true;initial-value:#b8ffd5}
+@property --accent-lo{syntax:"<color>";inherits:true;initial-value:#00b86b}
+@property --second{syntax:"<color>";inherits:true;initial-value:#00b8c8}
+@property --bg{syntax:"<color>";inherits:true;initial-value:#050807}
+:root{--fade:.35s; transition:--accent .35s,--accent-hi .35s,--accent-lo .35s,--second .35s,--bg .35s}
+:root, [data-theme="personal"]{--accent:#39ff88; --accent-hi:#b8ffd5; --accent-lo:#00b86b; --second:#00b8c8; --bg:#050807}
+:root[data-theme="integra"]{--accent:#ff5c70; --accent-hi:#ffd0d6; --accent-lo:#d63a50; --second:#b9bec8; --bg:#051219}
+:root[data-theme="net2phone"]{--accent:#1fb4ff; --accent-hi:#c4ebff; --accent-lo:#0a72d6; --second:#ff2f45; --bg:#05080c}
+:root[data-theme="dlocal"]{--accent:#6c88ff; --accent-hi:#dbe2ff; --accent-lo:#2a3fe0; --second:#2e5bf9; --bg:#07081a}
+:root{
+  --ink:color-mix(in srgb,var(--accent) 5%,#f6f7f8);
+  --muted:color-mix(in srgb,var(--accent) 16%,#8d9196);
+  --text:color-mix(in srgb,var(--accent) 12%,#c8cbd0);
+  --line:color-mix(in srgb,var(--accent) 22%,transparent);
+  --display:"Space Grotesk",system-ui,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --nav:96px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60vw 50vh at 85% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%),
+    radial-gradient(50vw 50vh at 0% 80%,rgba(120,90,160,.09),transparent 70%)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* Top timeline navigation */
+.nav{position:fixed;inset:0 0 auto;z-index:10;height:var(--nav);display:flex;align-items:center;
+  background:linear-gradient(var(--bg) 65%,transparent)}
+.nav ol{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;gap:14px}
+.nav button{width:100%;background:none;border:0;cursor:pointer;text-align:left;color:var(--muted);font:400 11px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:color .4s}
+.nav button:hover,.nav button:focus-visible,.nav .on button{color:var(--accent-hi)}
+.nav small{display:block;font-size:10px;letter-spacing:.14em;opacity:.65}
+.bar{display:block;height:1px;background:var(--line);margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-lo),var(--accent-hi));box-shadow:0 0 10px var(--accent);transform-origin:left;transform:scaleX(0)}
+
+/* Roles (static layout: no JS, reduced motion or very short screens) */
+main{padding-top:var(--nav)}
+.role{position:relative;padding:60px 0}
+.stage{display:grid;grid-template-columns:5fr 7fr;gap:70px;align-items:start}
+.date{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+h2{font:400 clamp(2.2rem,5vw,4.2rem)/1.05 var(--display);margin:16px 0 8px}
+.company{font:italic 400 clamp(1.6rem,3vw,2.4rem)/1.2 var(--display);
+  background:linear-gradient(100deg,var(--accent),var(--accent-hi),var(--accent-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps{display:grid;gap:22px;list-style:none;counter-reset:step -1}
+.step{position:relative;counter-increment:step;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:42px;
+  background:linear-gradient(150deg,#15141a,#0d0d10);box-shadow:0 40px 80px -40px #000;overflow:hidden}
+.step::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.step::after{content:counter(step,decimal-leading-zero);position:absolute;top:8px;right:26px;font:italic 400 5.5rem/1 var(--display);color:color-mix(in srgb,var(--accent) 14%,transparent)}
+.kicker{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+h3{font:500 clamp(1.7rem,3vw,2.5rem)/1.15 var(--display);margin:14px 0 16px;max-width:90%}
+.step p{color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}
+.tags span{font-size:11px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);color:var(--accent-hi);background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.counter,.hint{display:none}
+
+/* Pinned scroll experience */
+html.pinned{scroll-snap-type:y mandatory}
+.pinned main{padding-top:0}
+.snap{height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always}
+.pinned .role{position:fixed;inset:0;padding:0;opacity:0;pointer-events:none;translate:0 var(--slide,0px);
+  transition:opacity var(--fade) ease,translate .6s cubic-bezier(.65,0,.35,1)}
+.pinned .role.current{opacity:1;pointer-events:auto}
+/* From one section to another the pages scroll; inside a section they keep cross-fading */
+.pinned.sliding .role.current,.pinned.sliding .role.leaving{opacity:1;transition:translate .6s cubic-bezier(.65,0,.35,1)}
+.pinned.sliding .role:not(.current):not(.leaving){transition:none}
+.pinned.sliding .nav{background:linear-gradient(var(--bg) 85%,transparent)}
+.pinned .role:not(.current) .step{pointer-events:none}
+.pinned .stage{height:100%;padding-top:var(--nav);align-content:center;align-items:center}
+.pinned .steps{gap:0}
+.pinned .step{grid-area:1/1;min-height:370px;opacity:0;pointer-events:none;transform:translateY(28px);
+  transition:opacity var(--fade) ease,transform var(--fade) ease}
+.pinned .step.past{transform:translateY(-28px)}
+.pinned .step.active{opacity:1;transform:none;pointer-events:auto}
+.pinned .counter{display:block;margin-top:34px;font-size:11px;letter-spacing:.3em;color:var(--muted)}
+.pinned .counter:empty{display:none}
+.pinned .counter b{font:400 2rem var(--display);color:var(--accent-hi);letter-spacing:0}
+.pinned .hint{display:block;position:fixed;bottom:18px;left:50%;translate:-50% 0;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);transition:opacity .4s;pointer-events:none}
+.pinned .hint.gone{opacity:0}
+/* a downward chevron on each side; the right one is closer to make up for the trailing letter spacing */
+.hint::before,.hint::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:45deg;vertical-align:2px}
+.hint::before{margin-right:12px}
+.hint::after{margin-left:8px}
+
+.milestone{margin-top:14px;padding-left:14px;border-left:2px solid var(--accent);color:var(--accent-hi)!important;font-weight:400}
+.overview ul{list-style:none;margin-top:6px}
+.overview li{position:relative;padding:9px 0 9px 24px;border-top:1px solid rgba(255,255,255,.07);color:var(--text);font-size:.95rem;line-height:1.5}
+.overview li::before{content:"";position:absolute;left:3px;top:1.05em;width:6px;height:6px;rotate:45deg;background:var(--accent)}
+.overview::after{display:none}
+.project{padding:0}
+.project::after{top:14px;z-index:1}
+.body{padding:30px 42px 36px}
+.art{height:clamp(140px,27vh,280px);display:grid;place-items:center;border-bottom:1px solid var(--line);
+  background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 62%),
+    repeating-radial-gradient(circle at 50% 50%,transparent 0 43px,color-mix(in srgb,var(--accent) 7%,transparent) 43px 44px)}
+.art svg{height:68%;aspect-ratio:1;fill:none;stroke:url(#neon);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--accent) 45%,transparent))}
+
+@media (max-width:820px){
+  :root{--nav:84px}
+  .stage{grid-template-columns:1fr;gap:24px}
+  .pinned .stage{align-content:start;padding-top:calc(var(--nav) + 12px)}
+  .nav ol{gap:10px}
+  .nav button{letter-spacing:.08em;font-size:10px}
+  .nav small{letter-spacing:0}
+  h2{font-size:2rem;margin:6px 0 2px}
+  .step{padding:26px}
+  .step p{font-size:.9rem;line-height:1.65}
+  .step::after{font-size:3.6rem}
+  .project{padding:0}
+  .body{padding:20px 24px 24px}
+  .art{height:clamp(110px,20vh,180px)}
+  .overview li{font-size:.84rem;padding:6px 0 6px 22px}
+  .overview li::before{top:.9em}
+  .body .tags{margin-top:14px}
+  .milestone{margin-top:10px}
+  h3{margin:8px 0 10px}
+  .pinned .step{min-height:0;align-self:start}
+  .pinned .counter{display:none}
+}
+
+/* Neon theme */
+.nav li:nth-child(1){--tab:#ff4d66}
+.nav li:nth-child(2){--tab:#1fb4ff}
+.nav li:nth-child(3){--tab:#6c88ff}
+.nav li:nth-child(4){--tab:#39ff88}
+.nav .bar i{background:var(--tab);box-shadow:0 0 10px var(--tab)}
+.nav .on button{color:var(--tab)}
+body::before{background:
+    radial-gradient(60vw 50vh at 85% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 70%),
+    radial-gradient(50vw 50vh at 0% 90%,color-mix(in srgb,var(--second) 11%,transparent),transparent 70%)}
+.nav button,.nav small,.date,.kicker,.tags span,.counter,.hint,.step::after{font-family:var(--mono)!important}
+h2,h3,.company,.pinned .counter b{font-family:var(--display)}
+h2{font-weight:700;letter-spacing:-.035em;line-height:1.02}
+h3{font-weight:500;letter-spacing:-.02em}
+.company{font-style:normal;font-weight:500;background:none;color:var(--accent);text-shadow:0 0 22px color-mix(in srgb,var(--accent) 55%,transparent)}
+.company::before{content:"> ";opacity:.55}
+.date::before{content:"// ";opacity:.6}
+.step{border-radius:8px;border-color:var(--line);background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 7%,var(--bg)),var(--bg));
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 4%,transparent),0 0 60px -18px color-mix(in srgb,var(--accent) 35%,transparent),0 40px 80px -40px #000}
+.step::before{height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--second),transparent);box-shadow:0 0 16px var(--accent)}
+.step::after{font-style:normal;font-size:4.2rem;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 30%,transparent)}
+.overview::after{display:none}
+.tags span{border-radius:3px}
+.step:only-child::after{display:none} /* a lone screen needs no number */
+.overview li::before{rotate:0deg;border-radius:1px;box-shadow:0 0 8px var(--accent)}
+.art{background:
+    radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 62%),
+    linear-gradient(color-mix(in srgb,var(--accent) 8%,transparent) 1px,transparent 1px) 50% 50%/28px 28px,
+    linear-gradient(90deg,color-mix(in srgb,var(--accent) 8%,transparent) 1px,transparent 1px) 50% 50%/28px 28px}
+.art svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 80%,transparent)) drop-shadow(0 0 22px color-mix(in srgb,var(--accent) 45%,transparent))}
+.bar{height:2px}
+@media (max-width:820px){
+  h2{font-size:1.75rem}
+  .step::after{font-size:2.8rem}
+}
+/* highlighted technologies: a soft tint and a dot, so they never read as buttons */
+.tags .ts{background:color-mix(in srgb,var(--accent) 13%,transparent);border-color:transparent;color:var(--accent-hi);font-weight:500}
+.tags .ts::before{content:"";display:inline-block;width:5px;height:5px;margin-right:7px;vertical-align:1px;border-radius:50%;background:var(--accent)}
+.overview li.key{color:var(--accent-hi);font-weight:500}
+
+/* One background per company */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.layer{position:absolute;inset:0;opacity:0;transition:opacity var(--fade)}
+[data-theme="integra"] .layer.integra,[data-theme="net2phone"] .layer.net2phone,
+[data-theme="dlocal"] .layer.dlocal,[data-theme="personal"] .layer.personal{opacity:1}
+[data-theme="net2phone"] .layer.net2phone i,[data-theme="dlocal"] .layer.dlocal i{animation-play-state:running!important}
+.layer svg,.layer i{position:absolute;display:block}
+.layer i{animation-play-state:paused!important}
+.layer.net2phone i{width:clamp(14px,2.8vw,40px);border-radius:99px;opacity:.17;animation:level 7s ease-in-out infinite alternate}
+.layer.net2phone .up{bottom:-24px;transform-origin:bottom}
+.layer.net2phone .down{top:-24px;transform-origin:top}
+.layer.dlocal i{border-radius:2px;opacity:.24;animation:float 9s ease-in-out infinite alternate}
+.layer.personal{background:
+  linear-gradient(color-mix(in srgb,var(--accent) 3.5%,transparent) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,color-mix(in srgb,var(--accent) 3.5%,transparent) 1px,transparent 1px) 0 0/48px 48px}
+:root:not([data-theme="personal"]) .art{background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 62%)}
+@keyframes level{to{transform:scaleY(.55)}}
+@keyframes float{to{translate:0 -18px}}
+@media (max-width:820px){
+  .layer.net2phone i{width:13px}
+}
+@media (prefers-reduced-motion:reduce){.layer,.layer i{animation:none!important;transition:none!important}}
+/* Integra CCS: deep blue with a grid of dots and circles of light, after the dotted details of their brand material */
+[data-theme="integra"] body::before{background:radial-gradient(70vw 60vh at 50% 45%,rgba(20,110,135,.14),transparent 70%)}
+[data-theme="integra"] .step{background:linear-gradient(150deg,#0a1c25,#061118);box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+/* Screens that gather several projects */
+.multi::after{display:none}
+.multi{padding:30px}
+.multi h3{margin:6px 0 16px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;gap:14px;padding:14px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--accent) 4%,transparent);transition:border-color .3s,translate .3s}
+.tile:hover{border-color:var(--accent);translate:0 -3px}
+.tile svg{flex:none;width:44px;height:44px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 70%,transparent))}
+h4{font:500 1.05rem/1.25 var(--display)}
+.step .tile p{font-size:.82rem;line-height:1.45;margin-top:4px}
+.tile small{display:block;margin-top:8px;font:400 10px/1.7 var(--mono);color:var(--muted)}
+@media (max-width:820px){
+  .multi{padding:16px}
+  .multi h3{font-size:1.35rem;margin:2px 0 10px}
+  .tiles{grid-template-columns:1fr;gap:7px}
+  .tiles:has(.tile:nth-child(6)){grid-template-columns:1fr 1fr}
+  .tiles:has(.tile:nth-child(6)) .tile{flex-direction:column;gap:6px}
+  .tile{padding:9px 10px;gap:11px}
+  .tile svg{width:30px;height:30px}
+  h4{font-size:.95rem}
+  .step .tile p{font-size:.76rem;margin-top:1px}
+  .tile small{margin-top:3px;font-size:9px}
+}
+/* Screen segments in the top bar replace the native scrollbar */
+.segments{display:none}
+html.pinned{scrollbar-width:none}
+html.pinned::-webkit-scrollbar{display:none}
+.pinned .nav .bar{display:none}
+.pinned .segments{display:flex;gap:4px;margin-top:2px}
+.nav .segments button{flex:1;position:relative;height:18px;padding:0}
+.segments button::before{content:"";position:absolute;inset:8px 0 auto;height:3px;border-radius:99px;background:color-mix(in srgb,var(--tab) 22%,transparent);transition:background .2s,box-shadow .2s}
+.segments button.done::before{background:color-mix(in srgb,var(--tab) 60%,transparent)}
+.segments button:focus-visible::before{background:var(--tab)}
+@media (hover:hover){.segments button:hover::before{background:var(--tab)}}
+.segments button[aria-current]::before{inset:7px 0 auto;height:5px;background:var(--tab);box-shadow:0 0 10px var(--tab)}
+.segments button::after{content:attr(data-label);position:absolute;top:100%;left:50%;translate:-50% 0;padding:4px 10px;white-space:nowrap;font:400 11px var(--mono);letter-spacing:0;text-transform:none;color:var(--ink);background:var(--bg);border:1px solid var(--tab);border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s}
+.nav li:first-child .segments button::after{left:0;translate:0}
+.nav li:last-child .segments button::after{left:auto;right:0;translate:0}
+.segments button:focus-visible::after{opacity:1}
+@media (hover:hover){.segments button:hover::after{opacity:1}}
+@media (max-width:820px){
+  .segments button::after{display:none}
+  .pinned .segments{gap:2px}
+}
+.layer canvas{position:absolute;inset:0;width:100%;height:100%}
+.layer.personal .across{left:-180px;width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--accent));opacity:.18}
+.layer.personal .down-line{top:-180px;width:1px;height:180px;background:linear-gradient(transparent,var(--accent));opacity:.18}
+.tags.stack{margin:-6px 0 16px}
+@media (max-width:820px){.tags.stack{margin:-4px 0 10px}}
+.pinned .step{transform-origin:top center}
+/* Portfolio: main menu */
+:root{--nav:128px}
+.nav > div{display:flex;flex-direction:column;gap:12px}
+.nav .menu{display:flex;justify-content:flex-end;gap:30px;list-style:none}
+.menu a{font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding-bottom:5px;border-bottom:2px solid transparent}
+.menu a:hover,.menu a:focus-visible{color:var(--ink)}
+.menu a[aria-current]{color:var(--accent);border-color:var(--accent)}
+.nav .companies{transition:opacity var(--fade),visibility var(--fade)}
+.nav:not(.in-experience) .companies{opacity:0;visibility:hidden}
+
+/* Portfolio: buttons */
+.button{display:inline-block;margin-top:22px;padding:11px 24px;border:1px solid var(--accent);border-radius:4px;background:var(--accent);color:var(--bg);font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:box-shadow .2s}
+.button:hover,.button:focus-visible{box-shadow:0 0 22px color-mix(in srgb,var(--accent) 60%,transparent)}
+.button.ghost{background:transparent;color:var(--accent-hi)}
+.actions{display:flex;flex-wrap:wrap;column-gap:12px}
+
+/* About and contact: open layout, no card */
+.about .stage{align-items:center}
+.step.hero{border:0;background:none;box-shadow:none;padding:0;overflow:visible}
+.step.hero::before,.step.hero::after{display:none}
+.pinned .step.hero{min-height:0} /* no card here, so no minimum height pushing the text up */
+h1{font:700 clamp(2.4rem,6vw,4.8rem)/1.02 var(--display);letter-spacing:-.035em;margin:12px 0 8px}
+.step .bio{max-width:54ch;margin-top:20px;font-size:1.05rem}
+/* Portrait cut out of its background, standing on the page */
+.portrait{position:relative;justify-self:center;display:flex;justify-content:center}
+.portrait::before{content:"";position:absolute;inset:0 -10% 10%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 30%,transparent),transparent)}
+.portrait img{position:relative;display:block;width:auto;height:auto;max-width:100%;max-height:70vh;
+  -webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
+/* a thin rim separates the black shirt from the page; the soft halo is the ::before behind it */
+.portrait img{filter:drop-shadow(0 0 1px color-mix(in srgb,var(--accent) 80%,transparent))}
+.pinned .about .stage{grid-template-rows:100%;align-content:stretch}
+.pinned .about header{align-self:center;min-width:0}
+.pinned .about .steps{align-self:center}
+.pinned .portrait img{max-height:calc(100svh - var(--nav) - 90px);max-width:100%}
+.mail{display:inline-block;margin-top:12px;font:500 clamp(1.2rem,3vw,2.2rem)/1.3 var(--display);color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.mail:hover{color:var(--accent)}
+
+/* Projects */
+.showcase .stage{grid-template-columns:4fr 8fr;gap:50px}
+.showcase header .tags{margin-top:20px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;padding:10px 10px 12px;background:color-mix(in srgb,var(--accent) 4%,transparent);transition:border-color .3s,translate .3s}
+.card:hover{border-color:var(--accent);translate:0 -3px}
+.shot{position:relative;height:clamp(80px,18vh,160px);display:grid;place-items:center;overflow:hidden;border-radius:4px;margin-bottom:10px;background:color-mix(in srgb,var(--accent) 8%,var(--bg))}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.step .card p{font-size:.82rem;line-height:1.45;margin-top:4px}
+.link{margin-top:auto;padding-top:8px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+a.link:hover{text-decoration:underline}
+
+@media (max-width:820px){
+  :root{--nav:118px}
+  .nav > div{gap:8px}
+  .nav .menu{justify-content:space-between;gap:8px}
+  .menu a{font-size:10px;letter-spacing:.08em}
+  .showcase .stage{grid-template-columns:1fr;gap:14px}
+  .showcase header .company,.showcase header .stack{display:none}
+  .pinned .about .stage{grid-template-rows:auto 1fr;gap:8px;padding-top:var(--nav);align-content:stretch}
+  .pinned .about header{align-self:start}
+  .pinned .about .steps{align-self:start}
+  .portrait img,.pinned .portrait img{max-height:32svh;max-width:100%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  h1{font-size:2.2rem}
+  .step .bio{font-size:.9rem;margin-top:12px}
+  .cards{gap:8px}
+  .card{padding:8px}
+  .shot{height:11vh;margin-bottom:6px}
+  h4{font-size:.9rem}
+  .step .card p{font-size:.74rem}
+  .step.hero{padding:0}
+}
+/* Experience screens with several tasks: full-width rows, and a card only as tall as its content */
+[data-menu="experience"] .tiles{grid-template-columns:1fr}
+[data-menu="experience"] .tile{align-items:center;padding:18px 20px}
+.pinned [data-menu="experience"] .step,.pinned .showcase .step{align-self:center;min-height:0}
+@media (max-width:820px){[data-menu="experience"] .tile{padding:9px 10px}}
+/* Phones: tighter spacing, so cards keep their real size instead of being shrunk */
+@media (max-width:820px){
+  .overview li.wide{display:none}
+  :root{--nav:108px}
+  .nav > div{gap:6px}
+  .pinned .stage{gap:12px;padding-top:calc(var(--nav) + 2px)}
+  .pinned .about .stage{padding-top:var(--nav)}
+  .step{padding:18px 20px}
+  .step.project{padding:0}
+  .body{padding:16px 20px 18px}
+  .step .kicker{line-height:1.4}
+  h3{font-size:1.4rem;margin:4px 0 8px}
+  .step p{font-size:.88rem;line-height:1.5}
+  .overview ul{margin-top:0}
+  .overview li{font-size:.85rem;line-height:1.4;padding:5px 0 5px 18px}
+  .overview li::before{top:.75em}
+  .tags{margin-top:12px;gap:5px}
+  .body .tags{margin-top:10px}
+  .tags span{font-size:10px;padding:2px 8px}
+  .milestone{margin-top:8px}
+  .art{height:clamp(64px,12vh,150px)}
+  .button{margin-top:14px}
+}
+/* Short phones */
+@media (max-width:820px) and (max-height:720px){
+  .art{height:64px}
+  [data-menu="experience"] .multi .tile svg{display:none}
+  .multi{padding:14px}
+  .step .tile p{font-size:.78rem;line-height:1.35}
+  [data-menu="experience"] .tile{padding:7px 10px}
+  .tile small{line-height:1.45}
+  .tiles:has(.tile:nth-child(6)) .tile:not(:nth-child(2)) small{display:none}
+  .shot{height:9.5vh}
+  .step .card p{line-height:1.35}
+  .showcase .stage{gap:8px}
+}
+/* Phones: smaller buttons */
+@media (max-width:820px){
+  .button{margin-top:12px;padding:8px 14px;font-size:10px;letter-spacing:.08em;line-height:1.6}
+  .actions{column-gap:8px}
+}
+/* Phones: one continuous progress bar, naming only the company on screen */
+@media (max-width:820px){
+  .pinned .nav .companies{display:flex;gap:8px;position:relative;padding-top:18px}
+  .pinned .companies li{flex:var(--screens) 1 0;min-width:0}
+  .pinned .companies li > button{display:none}
+  .pinned .companies li.on > button{display:flex;align-items:baseline;gap:10px;position:absolute;top:0;left:0;width:auto;font-size:11px;letter-spacing:.14em;white-space:nowrap}
+  .pinned .companies li.on small{display:inline;font-size:10px}
+  .pinned .segments{margin-top:0}
+  /* outside Experience there is no company bar, so no room is kept for it */
+  /* the nav changes height between sections, so the menu hangs from the top instead of centring */
+  .pinned .nav{align-items:flex-start;padding-top:14px}
+  .pinned .nav:not(.in-experience){height:56px}
+  .pinned .nav:not(.in-experience) .companies{display:none}
+  .pinned .role:not([data-menu="experience"]) .stage{padding-top:60px}
+  .pinned .contact .stage{align-content:center;gap:24px}
+}
+/* Phones: one featured project per row, with the picture at full width */
+@media (max-width:820px){
+  .cards{grid-template-columns:1fr;gap:10px}
+  .card{padding:10px}
+  .shot{height:min(calc((100vw - 90px) * .525),19svh);margin-bottom:8px}
+  .step .card p{font-size:.8rem}
+  h4{font-size:.95rem}
+}
+/* Phones: title and card stay together; the script centres the pair */
+@media (max-width:820px){
+  .pinned .role .stage{grid-template-rows:auto auto;align-content:start;translate:0 var(--shift,0px);transition:translate var(--fade) ease}
+  .pinned .role .steps .step{align-self:start}
+}
+@media (max-width:420px){.contact .actions{column-gap:6px}.contact .button{padding:8px 9px;letter-spacing:.04em}}
+/* Phones: Experience cards share a minimum height; the extra room is spread inside them */
+@media (max-width:820px){
+  .pinned [data-menu="experience"] .steps .step{display:flex;flex-direction:column;min-height:min(640px,100svh - 225px)}
+  .pinned .role[data-menu="experience"] .stage{padding-top:calc(var(--nav) - 10px)}
+  .pinned [data-menu="experience"] .project .art{flex:1 0 auto}
+  .pinned [data-menu="experience"] .overview ul{flex:1;display:flex;flex-direction:column}
+  .pinned [data-menu="experience"] .overview li:not(.wide){flex:1;display:flex;align-items:center}
+  .pinned [data-menu="experience"] .overview li::before{top:calc(50% - 3px)}
+  .pinned [data-menu="experience"] .multi .tiles{flex:1}
+}
+/* Phones: the background runs right behind the titles, so it is quieter still */
+@media (max-width:820px){.bg{opacity:.65}}
+/* Phones: job titles stay on one line, even "Senior Software Engineer" */
+@media (max-width:820px){[data-menu="experience"] h2{font-size:min(1.75rem,6.8vw)}}
+.showcase h3.lead,.pinned .showcase h3{display:none}
+.showcase .cards{margin-top:0}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <linearGradient id="neon" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64">
+    <stop offset="0" style="stop-color:var(--accent-hi)"/><stop offset=".55" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-lo)"/>
+  </linearGradient>
+</svg>
+
+<div class="bg" aria-hidden="true">
+  <div class="layer integra"><canvas></canvas></div>
+  <div class="layer net2phone"><i class="up" style="left:19.0%;height:29vh;background:#1e9bf0;animation-delay:-0s"></i><i class="down" style="left:19.0%;height:41vh;background:#1e9bf0;animation-delay:-0s"></i><i class="up" style="left:24.4%;height:36vh;background:#00b39b;animation-delay:-1s"></i><i class="down" style="left:24.4%;height:26vh;background:#00b39b;animation-delay:-1s"></i><i class="up" style="left:29.9%;height:41vh;background:#ff9d00;animation-delay:-2s"></i><i class="down" style="left:29.9%;height:34vh;background:#ff9d00;animation-delay:-2s"></i><i class="up" style="left:35.4%;height:26vh;background:#ff2433;animation-delay:-3s"></i><i class="down" style="left:35.4%;height:29vh;background:#ff2433;animation-delay:-3s"></i><i class="up" style="left:40.8%;height:34vh;background:#9b12f5;animation-delay:-4s"></i><i class="down" style="left:40.8%;height:36vh;background:#9b12f5;animation-delay:-4s"></i><i class="up" style="left:46.2%;height:29vh;background:#1e9bf0;animation-delay:-5s"></i><i class="down" style="left:46.2%;height:41vh;background:#1e9bf0;animation-delay:-0s"></i><i class="up" style="left:51.7%;height:36vh;background:#00b39b;animation-delay:-6s"></i><i class="down" style="left:51.7%;height:26vh;background:#00b39b;animation-delay:-1s"></i><i class="up" style="left:57.1%;height:41vh;background:#ff9d00;animation-delay:-0s"></i><i class="down" style="left:57.1%;height:34vh;background:#ff9d00;animation-delay:-2s"></i><i class="up" style="left:62.6%;height:26vh;background:#ff2433;animation-delay:-1s"></i><i class="down" style="left:62.6%;height:29vh;background:#ff2433;animation-delay:-3s"></i><i class="up" style="left:68.1%;height:34vh;background:#9b12f5;animation-delay:-2s"></i><i class="down" style="left:68.1%;height:36vh;background:#9b12f5;animation-delay:-4s"></i><i class="up" style="left:73.5%;height:29vh;background:#1e9bf0;animation-delay:-3s"></i><i class="down" style="left:73.5%;height:41vh;background:#1e9bf0;animation-delay:-0s"></i><i class="up" style="left:79.0%;height:36vh;background:#00b39b;animation-delay:-4s"></i><i class="down" style="left:79.0%;height:26vh;background:#00b39b;animation-delay:-1s"></i></div>
+  <div class="layer dlocal"><i style="left:3%;top:16%;width:26px;height:26px;background:#f2f5ff;animation-delay:-0s"></i><i style="left:9%;top:31%;width:8px;height:8px;background:#3d66ff;animation-delay:-1s"></i><i style="left:16%;top:9%;width:12px;height:12px;background:#3d66ff;animation-delay:-2s"></i><i style="left:30%;top:19%;width:7px;height:7px;background:#f2f5ff;animation-delay:-3s"></i><i style="left:38%;top:6%;width:18px;height:18px;background:#3d66ff;animation-delay:-4s"></i><i style="left:47%;top:15%;width:9px;height:9px;background:#3d66ff;animation-delay:-5s"></i><i style="left:61%;top:5%;width:11px;height:11px;background:#f2f5ff;animation-delay:-6s"></i><i style="left:72%;top:13%;width:24px;height:24px;background:#3d66ff;animation-delay:-7s"></i><i style="left:83%;top:7%;width:8px;height:8px;background:#3d66ff;animation-delay:-8s"></i><i style="left:94%;top:18%;width:16px;height:16px;background:#f2f5ff;animation-delay:-0s"></i><i style="left:89%;top:41%;width:7px;height:7px;background:#3d66ff;animation-delay:-1s"></i><i style="left:96%;top:57%;width:28px;height:28px;background:#3d66ff;animation-delay:-2s"></i><i style="left:92%;top:73%;width:10px;height:10px;background:#f2f5ff;animation-delay:-3s"></i><i style="left:80%;top:88%;width:20px;height:20px;background:#f2f5ff;animation-delay:-4s"></i><i style="left:68%;top:93%;width:8px;height:8px;background:#3d66ff;animation-delay:-5s"></i><i style="left:55%;top:86%;width:14px;height:14px;background:#3d66ff;animation-delay:-6s"></i><i style="left:41%;top:94%;width:24px;height:24px;background:#f2f5ff;animation-delay:-7s"></i><i style="left:29%;top:83%;width:9px;height:9px;background:#3d66ff;animation-delay:-8s"></i><i style="left:17%;top:92%;width:16px;height:16px;background:#3d66ff;animation-delay:-0s"></i><i style="left:3%;top:92%;width:30px;height:30px;background:#f2f5ff;animation-delay:-1s"></i><i style="left:2%;top:61%;width:9px;height:9px;background:#3d66ff;animation-delay:-2s"></i><i style="left:34%;top:66%;width:6px;height:6px;background:#3d66ff;animation-delay:-3s"></i><i style="left:41%;top:30%;width:14px;height:14px;background:#3d66ff;animation-delay:-4s"></i><i style="left:44%;top:48%;width:8px;height:8px;background:#f2f5ff;animation-delay:-5s"></i><i style="left:13%;top:84%;width:6px;height:6px;background:#f2f5ff;animation-delay:-6s"></i><i style="left:75%;top:27%;width:6px;height:6px;background:#f2f5ff;animation-delay:-7s"></i><i style="left:39%;top:55%;width:10px;height:10px;background:#f2f5ff;animation-delay:-8s"></i><i style="left:64%;top:78%;width:7px;height:7px;background:#f2f5ff;animation-delay:-0s"></i></div>
+  <div class="layer personal"><i class="across"></i><i class="across"></i><i class="across"></i><i class="down-line"></i><i class="down-line"></i><i class="down-line"></i></div>
+</div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+  <ul class="menu">
+    <li><a href="#about" data-go="about">About</a></li>
+    <li><a href="#experience" data-go="experience">Experience</a></li>
+    <li><a href="#projects" data-go="projects">Projects</a></li>
+    <li><a href="#contact" data-go="contact">Contact</a></li>
+  </ul>
+  <ol class="companies">
+    <li class="on"><button type="button">Integra CCS<small>2019 — 2020</small><span class="bar"><i></i></span></button></li>
+    <li><button type="button">Net2Phone<small>2020 — 2022</small><span class="bar"><i></i></span></button></li>
+    <li><button type="button">dLocal<small>2022 — 2026</small><span class="bar"><i></i></span></button></li>
+    <li><button type="button">Independent<small>Projects</small><span class="bar"><i></i></span></button></li>
+  </ol>
+  </div>
+</nav>
+
+<main>
+
+<section class="role about" id="about" data-menu="about">
+  <div class="stage wrap">
+    <header>
+      <figure class="portrait"><img src="images/photo.webp" width="1000" height="895" alt="Matías Mieres"></figure>
+    </header>
+    <ol class="steps">
+      <li class="step hero">
+        <p class="date">Portfolio</p>
+        <h1>Matías Mieres</h1>
+        <p class="company">Senior Software Engineer</p>
+        <p class="bio">I started out in customer support in 2019 and worked my way into software development, building products for large companies. What I enjoy most is making processes faster and simpler, automating them with modern technologies.</p>
+        <p class="actions"><a class="button" href="#projects" data-go="projects">View projects</a><a class="button ghost" href="#contact" data-go="contact">Contact me</a></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="role" data-menu="experience" id="experience">
+  <div class="stage wrap">
+    <header>
+      <p class="date">May 2019 — May 2020</p>
+      <h2>Customer Success</h2>
+      <p class="company">Integra CCS</p>
+      <p class="counter" aria-hidden="true"></p>
+    </header>
+    <ol class="steps">
+      <li class="step overview">
+        <p class="kicker">Overview</p>
+        <h3>Highlights</h3>
+        <ul>
+          <li>Supported clients in multiple languages, in writing and on calls</li>
+          <li>Wrote Bash, Python and JavaScript scripts</li>
+          <li>Built and maintained SQL reports</li>
+          <li>Proposed centralizing and automating client license control</li>
+        </ul>
+        <div class="tags"><span>Bash</span><span>Python</span><span>JavaScript</span><span>SQL</span></div>
+      </li>
+      <li class="step project">
+        <figure class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="21" cy="43" r="12"/><path d="m30 34 25-25M46 18l8 8M39 25l6 6"/><circle cx="21" cy="43" r="3"/></svg></figure>
+        <div class="body">
+          <p class="kicker">Key initiative</p>
+          <h3>Centralized license control</h3>
+          <p>Automated license control with a PHP back end, a web app and a REST API used by hundreds of servers.</p>
+          <p class="milestone">This initiative earned me a place on the development team.</p>
+          <div class="tags"><span>PHP</span><span>REST API</span><span>JavaScript</span><span>MySQL</span></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="role" data-menu="experience">
+  <div class="stage wrap">
+    <header>
+      <p class="date">May 2020 — May 2021</p>
+      <h2>Software Developer</h2>
+      <p class="company" data-before="Integra CCS" data-after="Net2Phone">Integra CCS → Net2Phone</p>
+      <p class="counter" aria-hidden="true"></p>
+    </header>
+    <ol class="steps">
+      <li class="step overview">
+        <p class="kicker">Overview</p>
+        <h3>Highlights</h3>
+        <ul>
+          <li>Delivered features for the main product, a contact center system</li>
+          <li>Maintained and supported that product</li>
+          <li>Joined Net2Phone through its acquisition of Integra CCS</li>
+          <li>Rebuilt the license manager</li>
+          <li>Automated application instances with the GCP SDK</li>
+        </ul>
+      </li>
+      <li class="step project">
+        <figure class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 38v-6a21 21 0 0 1 42 0v6"/><rect x="8" y="35" width="11" height="17" rx="5"/><rect x="45" y="35" width="11" height="17" rx="5"/><path d="M50 52c0 5-6 7-14 7"/><circle cx="32" cy="59" r="3"/></svg></figure>
+        <div class="body">
+          <p class="kicker">Main product</p>
+          <h3>Contact center platform</h3>
+          <p>Shipped new features and kept uContact, the company's flagship product, running.</p>
+          <div class="tags"><span>JavaScript</span><span>jQuery</span><span>Java</span><span>MySQL</span></div>
+        </div>
+      </li>
+      <li class="step project">
+        <figure class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="9" width="50" height="46" rx="5"/><path d="M7 21h50M18 46V35M29 46V29M40 46V39M49 46V32"/></svg></figure>
+        <div class="body">
+          <p class="kicker">Key initiative · Now at Net2Phone</p>
+          <h3>New license manager</h3>
+          <p>A platform for licenses, clients, users and statistics that also automates the main app's instances with the GCP SDK.</p>
+          <p class="milestone">The experience from this project led to my promotion to Lead Developer.</p>
+          <div class="tags"><span>Vue.js</span><span>Vuetify</span><span>Node.js</span><span>Firebase</span><span>GCP SDK</span><span>BigQuery</span></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="role" data-menu="experience">
+  <div class="stage wrap">
+    <header>
+      <p class="date">May 2021 — Nov 2022</p>
+      <h2>Lead Developer</h2>
+      <p class="company">Net2Phone</p>
+      <p class="counter" aria-hidden="true"></p>
+    </header>
+    <ol class="steps">
+      <li class="step overview">
+        <p class="kicker">Overview</p>
+        <h3>Highlights</h3>
+        <ul>
+          <li>Promoted to Lead Developer after the acquisition</li>
+          <li>Worked across 3 applications</li>
+          <li>Led the front end of the next version of the main application</li>
+          <li>Owned front-end design, usability and UX</li>
+          <li class="key">Reviewed code, a practice I have kept ever since</li>
+          <li>Planned and managed tasks and resources</li>
+          <li>From May 2022, had 4 people reporting to me</li>
+        </ul>
+      </li>
+      <li class="step project">
+        <figure class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="m42 22-6 14-14 6 6-14ZM32 7v5M32 52v5M7 32h5M52 32h5"/></svg></figure>
+        <div class="body">
+          <p class="kicker">Project</p>
+          <h3>Next-generation contact center</h3>
+          <p>Led the front end of the company's new main application, from architecture to design and usability.</p>
+          <div class="tags"><span>Vue.js</span><span>Vuetify</span><span>Front-end architecture</span><span>UX</span></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="role" data-menu="experience">
+  <div class="stage wrap">
+    <header>
+      <p class="date">Nov 2022 — Aug 2026</p>
+      <h2>Senior Software Engineer</h2>
+      <p class="company">dLocal</p>
+      <p class="counter" aria-hidden="true"></p>
+    </header>
+    <ol class="steps">
+      <li class="step overview">
+        <p class="kicker">Overview</p>
+        <h3>Highlights</h3>
+        <ul>
+          <li class="key">Built an app that cut page building from days to hours</li>
+          <li class="key">Drove AI adoption across development, operations and review</li>
+          <li>Developed and maintained more than 7 product applications</li>
+          <li class="wide">Created component templates and a shared component library</li>
+          <li>Delivered third-party integrations and an invoices API</li>
+          <li class="wide">Modernized technology stacks</li>
+          <li>Improved deployments, automation and testing</li>
+          <li class="wide">Reviewed code and trained new team members</li>
+          <li>Promoted from Mid-Senior to Senior</li>
+        </ul>
+      </li>
+      <li class="step project">
+        <figure class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="11" width="52" height="42" rx="5"/><path d="M6 22h52M13 16.5h1M19 16.5h1M24 31l-7 7 7 7M40 31l7 7-7 7M35 29l-6 18"/></svg></figure>
+        <div class="body">
+          <p class="kicker">Key initiative</p>
+          <h3>Page management and design app</h3>
+          <p>Spotted a major automation gap, then proposed and delivered an app to design and manage front-end pages.</p>
+          <p class="milestone">Cut page building from 1–2 days to 1–2 hours.</p>
+          <p class="milestone">It earned me recognition and a promotion to Senior.</p>
+          <div class="tags"><span>TypeScript</span><span>Next.js</span><span>Automation</span><span>End to end</span></div>
+        </div>
+      </li>
+      <li class="step multi">
+        <p class="kicker">Product work</p>
+        <h3>Front-end platform</h3>
+        <div class="tiles">
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="9" width="20" height="20" rx="4"/><rect x="35" y="9" width="20" height="20" rx="4"/><rect x="9" y="35" width="20" height="20" rx="4"/><rect x="35" y="35" width="20" height="20" rx="4"/></svg>
+            <div><h4>Product applications</h4><p>Built and evolved more than 7 applications in production.</p><small>TypeScript · React · Next.js · Node.js · MySQL · AWS · NoSQL</small></div>
+          </article>
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="9" width="50" height="12" rx="3"/><rect x="7" y="27" width="20" height="28" rx="3"/><rect x="33" y="27" width="24" height="28" rx="3" stroke-dasharray="4 4"/></svg>
+            <div><h4>Component templates</h4><p>Cut repetitive work and sped up development.</p><small>TypeScript · Reusability</small></div>
+          </article>
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 11h11v42H9zM22 11h11v42H22zM37 13l11-2 8 41-11 2zM9 20h11M22 20h11"/></svg>
+            <div><h4>Shared component library</h4><p>One set of components, reused across applications.</p><small>TypeScript · Cross-app</small></div>
+          </article>
+        </div>
+      </li>
+      <li class="step multi">
+        <p class="kicker">Engineering</p>
+        <h3>Back end and delivery</h3>
+        <div class="tiles">
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 8v12M38 8v12M16 20h28v10a14 14 0 0 1-28 0ZM30 44v5c0 8 8 9 14 7s10 0 12 4"/></svg>
+            <div><h4>Third-party integrations</h4><p>Connected our products to external services.</p><small>APIs</small></div>
+          </article>
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M15 7h34v50l-6-4-5 4-6-4-6 4-5-4-6 4ZM23 19h18M23 28h18M23 37h9M39 37h2"/></svg>
+            <div><h4>Invoices API</h4><p>Contributed to the API that handles invoices.</p><small>Node.js</small></div>
+          </article>
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52 24A21 21 0 0 0 13 22M12 40a21 21 0 0 0 39 2M13 9v13h13M51 55V42H38"/></svg>
+            <div><h4>Stack modernization</h4><p>Upgraded the technology behind our applications.</p><small>Architecture</small></div>
+          </article>
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c11 8 14 21 9 36H23C18 27 21 14 32 6ZM23 30l-10 9v11l11-7M41 30l10 9v11l-11-7M27 49c0 5 2 8 5 10 3-2 5-5 5-10"/><circle cx="32" cy="23" r="5"/></svg>
+            <div><h4>Deploys and testing</h4><p>Automated deployments, testing and alerting.</p><small>GitHub Actions · Playwright · Jest · Coralogix · PagerDuty</small></div>
+          </article>
+        </div>
+      </li>
+      <li class="step multi">
+        <p class="kicker">Impact</p>
+        <h3>AI and team</h3>
+        <div class="tiles">
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M27 10c2 14 7 19 20 22-13 3-18 8-20 22-2-14-7-19-20-22 13-3 18-8 20-22ZM49 7c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9Z"/></svg>
+            <div><h4>AI across the workflow</h4><p>Brought AI tools into daily work to raise engineering standards.</p><small>Development · Operations · Review</small></div>
+          </article>
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="19" r="9"/><path d="M17 52c0-11 6-18 15-18s15 7 15 18Z"/><circle cx="11" cy="28" r="6"/><circle cx="53" cy="28" r="6"/><path d="M3 51c0-8 3-13 9-13M61 51c0-8-3-13-9-13"/></svg>
+            <div><h4>Code reviews and training</h4><p>Reviewed code, onboarded new members and served as a technical reference for other teams.</p><small>Mentoring · Onboarding</small></div>
+          </article>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="role" data-menu="experience">
+  <div class="stage wrap">
+    <header>
+      <p class="date">Personal &amp; freelance</p>
+      <h2>Independent Developer</h2>
+      <p class="company">Side projects</p>
+      <p class="counter" aria-hidden="true"></p>
+    </header>
+    <ol class="steps">
+      <li class="step project">
+        <figure class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c11 8 14 21 9 36H23C18 27 21 14 32 6ZM23 30l-10 9v11l11-7M41 30l10 9v11l-11-7M27 49c0 5 2 8 5 10 3-2 5-5 5-10"/><circle cx="32" cy="23" r="5"/></svg></figure>
+        <div class="body">
+          <p class="kicker">Own products and experiences</p>
+          <h3>Building on my own</h3>
+          <p>I design and build web games, shopping experiences and tools for real businesses.</p>
+          <div class="tags"><span class="ts">Firebase</span><span class="ts">Vue</span><span class="ts">React</span><span class="ts">JavaScript</span><span class="ts">Node.js</span><span class="ts">MySQL</span></div>
+          <a class="button" href="#projects" data-go="projects">See my projects</a>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="role showcase" id="projects" data-menu="projects">
+  <div class="stage wrap">
+    <header>
+      <p class="date">Projects</p>
+      <h2>Featured</h2>
+      <p class="company">Side projects</p>
+      <p class="counter" aria-hidden="true"></p>
+      <div class="tags stack"><span class="ts">Firebase</span><span class="ts">Vue</span><span class="ts">JavaScript</span><span class="ts">Node.js</span></div>
+    </header>
+    <ol class="steps">
+      <li class="step multi">
+        <h3 class="lead">Featured</h3>
+        <div class="cards">
+          <article class="card">
+            <figure class="shot"><img src="images/tcg-marketplace.webp" width="1200" height="630" decoding="async" alt="Illustration of trading card listings with prices"></figure>
+            <h4>TCG Marketplace</h4>
+            <p>Buy, sell and request trading cards, with wishlists and events.</p>
+            <a class="link" href="https://quiero-mi-hit.web.app/" target="_blank" rel="noopener">Visit project</a>
+          </article>
+          <article class="card">
+            <figure class="shot"><img src="images/tallyfy.webp" width="1200" height="630" decoding="async" alt="Illustration of a bank reconciliation with one unmatched entry"></figure>
+            <h4>Tallyfy</h4>
+            <p>Turns manual creditor and bank reconciliations into an automated process.</p>
+            <a class="link" href="https://vue-tallyfy.web.app/" target="_blank" rel="noopener">Visit project</a>
+          </article>
+          <article class="card">
+            <figure class="shot"><img src="images/gym-routine-tracker.webp" width="1200" height="630" decoding="async" alt="Illustration of a workout log with sets and a progress chart"></figure>
+            <h4>Gym routine tracker</h4>
+            <p>Helps users organize their workout routines.</p>
+            <a class="link" href="https://vue-gym-tracker.web.app/" target="_blank" rel="noopener">Visit project</a>
+          </article>
+          <article class="card">
+            <figure class="shot"><img src="images/funko-store-tour.webp" width="1200" height="630" decoding="async" alt="Illustration of a store shelf with collectible figures and a cart"></figure>
+            <h4>Funko Pop store tour</h4>
+            <p>An interactive store tour connected to the shopping cart.</p>
+            <a class="link" href="https://nextleveluy-tour.web.app/" target="_blank" rel="noopener">Visit project</a>
+          </article>
+        </div>
+      </li>
+      <li class="step multi">
+        <h3>More projects</h3>
+        <div class="tiles">
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 36c-4-3-6-7-6-12C12 14 21 7 32 7s20 7 20 17c0 5-2 9-6 12v7H18Z"/><circle cx="24" cy="25" r="4"/><circle cx="40" cy="25" r="4"/><path d="M29 35l3-5 3 5M27 43v-4M37 43v-4M10 48l44 11M54 48 10 59"/></svg>
+            <div><h4>Pirates Survivor</h4><p>A pirate survival game you play in the browser.</p><a class="link" href="https://pirates-survivor.web.app/" target="_blank" rel="noopener">Play the game</a></div>
+          </article>
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 19h24c9 0 14 12 14 23 0 9-7 11-12 5l-5-6H23l-5 6C13 53 6 51 6 42c0-11 5-23 14-23ZM20 26v10M15 31h10"/><circle cx="43" cy="28" r="2.5"/><circle cx="49" cy="34" r="2.5"/></svg>
+            <div><h4>Multiplayer game</h4><p>Client gameplay and server architecture.</p><small>In development</small></div>
+          </article>
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="22" width="30" height="30" rx="6"/><path d="M26 22l8-12 22 8-6 23-12-3"/><circle cx="16" cy="30" r="2"/><circle cx="23" cy="37" r="2"/><circle cx="30" cy="44" r="2"/><circle cx="45" cy="24" r="2"/></svg>
+            <div><h4>Board games companion</h4><p>Full rules and live online game rooms.</p><small>Real-time</small></div>
+          </article>
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="15" y="26" width="34" height="32" rx="8"/><path d="M26 26v-7h12v7M23 11h18v8H23zM47 9l7-3M49 16h8"/><circle cx="32" cy="42" r="8"/></svg>
+            <div><h4>Daily Perfume</h4><p>Your collection, with a daily pick matched to the weather.</p><small>Weather data</small></div>
+          </article>
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7 55 19v26L32 57 9 45V19ZM9 19l23 12 23-12M32 31v26M20.5 13l23 12v10"/></svg>
+            <div><h4>Stock management</h4><p>Inventory system for a small business.</p><small>Inventory</small></div>
+          </article>
+          <article class="tile">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="12" width="38" height="46" rx="5"/><rect x="23" y="7" width="18" height="10" rx="3"/><path d="m20 29 3 3 6-6M34 30h10M20 44l3 3 6-6M34 45h10"/></svg>
+            <div><h4>Order management</h4><p>Custom order tracking for a small business.</p><small>Orders</small></div>
+          </article>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="role contact" id="contact" data-menu="contact">
+  <div class="stage wrap">
+    <header>
+      <p class="date">Contact</p>
+      <h2>Let's talk</h2>
+      <p class="company">Get in touch</p>
+    </header>
+    <ol class="steps">
+      <li class="step hero">
+        <p class="kicker">Email</p>
+        <a class="mail" href="mailto:matiasmieres64@gmail.com">matiasmieres64@gmail.com</a>
+        <p class="bio">Hiring, or have a project in mind? I'd be glad to hear about it.</p>
+        <p class="actions"><a class="button" href="mailto:matiasmieres64@gmail.com">Send an email</a><button class="button ghost" type="button" id="copy" aria-live="polite" data-mail="matiasmieres64@gmail.com">Copy address</button><a class="button ghost" href="https://www.linkedin.com/in/matias-mieres-672213125/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+</main>
+<p class="hint" aria-hidden="true">Scroll</p>
+
+<script>
+const root = document.documentElement;
+const roles = [...document.querySelectorAll('.role')];
+const tabs = [...document.querySelectorAll('.companies li')];
+const nav = document.querySelector('.nav');
+const menu = [...document.querySelectorAll('.menu a')];
+const hint = document.querySelector('.hint');
+const calm = matchMedia('(prefers-reduced-motion: reduce), (max-height: 560px)');
+// same order as the sections: about, the five experience stages, projects, contact
+const themes = ['personal', 'integra', 'integra', 'net2phone', 'dlocal', 'personal', 'personal', 'personal'];
+const DEV = 2, SWITCH = 2; // the developer section moves to Net2Phone at its third screen
+// Screens covered by each nav tab: [section, first screen, end screen]
+const chapters = [[[1, 0, 2], [2, 0, SWITCH]], [[2, SWITCH, 3], [3, 0, 2]], [[4, 0, 5]], [[5, 0, 1]]];
+
+// On phones the four featured projects take two screens, so their pictures have room
+const narrow = matchMedia('(max-width: 820px)');
+if (narrow.matches) {
+  const first = document.querySelector('.cards').closest('.step');
+  const second = first.cloneNode(true);
+  [...first.querySelectorAll('.card')].slice(2).forEach(card => card.remove());
+  [...second.querySelectorAll('.card')].slice(0, 2).forEach(card => card.remove());
+  first.after(second);
+}
+narrow.addEventListener('change', () => location.reload()); // the screens differ on each side
+
+// Every screen of the page, in order, as [section, screen inside it]
+const screens = roles.flatMap((role, r) => [...role.querySelectorAll('.step')].map((_, i) => [r, i]));
+const position = (r, i) => screens.findIndex(([sr, si]) => sr === r && si === i);
+
+// Invisible full-height blocks: the browser's scroll snap stops at each one
+const snaps = screens.map(() => Object.assign(document.createElement('div'), { className: 'snap' }));
+
+let shown = 0;
+let lastRole = null, leaving = null;
+const sections = [...new Set(roles.map(role => role.dataset.menu))];
+
+// One clickable segment per screen, under the company it belongs to
+const dots = [];
+chapters.forEach((parts, t) => {
+  const row = Object.assign(document.createElement('div'), { className: 'segments' });
+  parts.forEach(([r, from, to]) => {
+    for (let i = from; i < to; i++) {
+      const index = position(r, i);
+      const label = roles[r].querySelectorAll('.step')[i].querySelector('h3').textContent;
+      const dot = Object.assign(document.createElement('button'), { type: 'button' });
+      dot.dataset.label = label;
+      dot.setAttribute('aria-label', `${tabs[t].querySelector('button').firstChild.textContent}: ${label}`);
+      dot.addEventListener('click', event => {
+        goTo(index);
+        if (event.detail) dot.blur(); // detail is 0 when pressed from the keyboard
+      });
+      dots[index] = dot;
+      row.append(dot);
+    }
+  });
+  tabs[t].append(row);
+  tabs[t].style.setProperty('--screens', row.children.length);
+});
+
+function show(index) {
+  shown = index;
+  const [current, local] = screens[index];
+  const section = sections.indexOf(roles[current].dataset.menu);
+  if (roles[current] !== lastRole) {
+    const changed = lastRole !== null && lastRole.dataset.menu !== roles[current].dataset.menu;
+    leaving = changed ? lastRole : null;
+    lastRole = roles[current];
+    root.classList.toggle('sliding', changed);
+  }
+  roles.forEach((role, r) => {
+    // earlier sections wait above the screen, later ones below it
+    const offset = Math.sign(sections.indexOf(role.dataset.menu) - section);
+    role.style.setProperty('--slide', `${offset * 100}%`);
+    role.classList.toggle('leaving', role === leaving);
+    if (role === leaving) return role.classList.remove('current'); // it leaves as it was
+    const steps = role.querySelectorAll('.step');
+    // sections already passed rest on their last screen, upcoming ones on their first
+    const active = r === current ? local : r < current ? steps.length - 1 : 0;
+    role.classList.toggle('current', r === current);
+    steps.forEach((step, i) => {
+      step.classList.toggle('active', i === active);
+      step.classList.toggle('past', i < active);
+    });
+    if (role.classList.contains('showcase')) role.querySelector('h2').textContent = steps[active].querySelector('h3').textContent;
+    const counter = role.querySelector('.counter');
+    if (counter) counter.innerHTML = steps.length > 1 ? `<b>${active + 1}</b> / ${steps.length}` : '';
+    if (r === DEV) {
+      const company = role.querySelector('.company');
+      company.textContent = company.dataset[active >= SWITCH ? 'after' : 'before'];
+    }
+  });
+  tabs.forEach((tab, t) => {
+    let done = 0, total = 0, on = false;
+    chapters[t].forEach(([r, from, to]) => {
+      for (let i = from; i < to; i++) {
+        total++;
+        if (position(r, i) <= index) done++;
+        if (r === current && i === local) on = true;
+      }
+    });
+    tab.classList.toggle('on', on);
+    tab.querySelector('.bar i').style.transform = `scaleX(${done / total})`;
+  });
+  root.dataset.theme = current === DEV && local >= SWITCH ? 'net2phone' : themes[current];
+  dots.forEach((dot, i) => {
+    dot.toggleAttribute('aria-current', i === index);
+    dot.classList.toggle('done', i < index);
+  });
+  markMenu(current);
+  hint.classList.toggle('gone', index > 0);
+  center();
+}
+
+function markMenu(current) {
+  const name = roles[current].dataset.menu;
+  menu.forEach(link => link.toggleAttribute('aria-current', link.dataset.go === name));
+  nav.classList.toggle('in-experience', name === 'experience');
+}
+
+// In the plain list layout only the navigation and the colors follow the scroll
+function followList() {
+  let current = 0;
+  roles.forEach((role, r) => { if (role.getBoundingClientRect().top <= innerHeight / 2) current = r; });
+  tabs.forEach((tab, t) => {
+    const on = chapters[t].some(([r]) => r === current);
+    tab.classList.toggle('on', on);
+    tab.querySelector('.bar i').style.transform = `scaleX(${chapters[t].at(-1)[0] <= current ? 1 : 0})`;
+  });
+  root.dataset.theme = themes[current];
+  markMenu(current);
+}
+
+function update() {
+  if (!root.classList.contains('pinned')) return followList();
+  const index = Math.min(screens.length - 1, Math.max(0, Math.round(scrollY / snaps[0].offsetHeight)));
+  show(index);
+}
+
+// On short screens, shrink any card that would be cut off: there is no scrolling inside a screen
+function fitCards() {
+  const pinned = root.classList.contains('pinned');
+  document.querySelectorAll('.step').forEach(step => {
+    const list = step.parentElement; // a centered card starts below the top of its list
+    const room = innerHeight - step.offsetTop - 8; // offsets are relative to the fixed section
+    step.style.scale = pinned && step.offsetHeight > room ? room / step.offsetHeight : '';
+  });
+  center();
+}
+
+// Phones: the title and the card on screen sit together, in the middle of the free space
+function center() {
+  const phone = root.classList.contains('pinned') && narrow.matches;
+  roles.forEach(role => {
+    const stage = role.querySelector('.stage');
+    const step = role.querySelector('.step.active');
+    if (!phone || !step || role.dataset.menu === 'experience') return stage.style.removeProperty('--shift');
+    const top = stage.querySelector('header').offsetTop - 56;
+    const bottom = innerHeight - step.offsetTop - step.offsetHeight * (+step.style.scale || 1);
+    stage.style.setProperty('--shift', `${Math.max(0, (bottom - top) / 2)}px`);
+  });
+}
+
+function setMode() {
+  const pinned = !calm.matches;
+  root.classList.toggle('pinned', pinned);
+  if (pinned) {
+    document.querySelector('main').append(...snaps);
+    scrollTo(0, shown * snaps[0].offsetHeight);
+  } else {
+    snaps.forEach(snap => snap.remove());
+    roles.forEach(role => {
+      role.classList.remove('current', 'leaving');
+      if (role.classList.contains('showcase')) role.querySelector('h2').textContent = 'Featured';
+      role.querySelectorAll('.step').forEach(step => step.classList.remove('active', 'past'));
+      const company = role.querySelector('.company');
+      if (company?.dataset.before) company.textContent = `${company.dataset.before} → ${company.dataset.after}`;
+    });
+  }
+  update();
+  fitCards();
+}
+
+// Jump straight to the chapter, without scrolling through the ones in between
+tabs.forEach((tab, t) => tab.querySelector(':scope > button').addEventListener('click', () => {
+  const [r, from] = chapters[t][0];
+  const top = calm.matches ? roles[r].getBoundingClientRect().top + scrollY : position(r, from) * snaps[0].offsetHeight;
+  scrollTo({ top, behavior: 'instant' });
+  update();
+}));
+
+// Menu links and buttons jump to the first screen of their section
+document.querySelectorAll('[data-go]').forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  const r = roles.findIndex(role => role.dataset.menu === link.dataset.go);
+  const top = calm.matches ? roles[r].getBoundingClientRect().top + scrollY - nav.offsetHeight : position(r, 0) * snaps[0].offsetHeight;
+  scrollTo({ top, behavior: 'instant' });
+  update();
+}));
+
+const copy = document.getElementById('copy');
+copy.addEventListener('click', () => {
+  const done = text => { copy.textContent = text; setTimeout(() => copy.textContent = 'Copy address', 2000); };
+  navigator.clipboard?.writeText(copy.dataset.mail).then(() => done('Copied'), () => done('Copy failed'))
+    ?? done('Copy failed');
+});
+
+// One gesture = one screen. Native scroll snap alone lets long scrolls skip screens,
+// so wheel, touch and keyboard input are handled here.
+const COOLDOWN = 150; // ms a screen stays before another gesture counts
+const QUIET = 150;    // ms without wheel events that marks the end of a gesture
+const FADED = .3;     // below this share of its peak, a gesture is fading
+const FADED_FOR = 150;  // ms of fading before a jump counts as a new flick
+const MIN_TRAVEL = 20;  // px of scroll before a gesture counts
+const LONG_PAUSE = 800; // ms after which any inertia is over
+const FLICK_GAP = 500;  // ms after a step before a flick can interrupt the inertia
+let lastStep = -COOLDOWN, lastWheel = -QUIET, lastDirection = 0, touchStart = null;
+// Trackpad inertia keeps sending events after the fingers lift, and it can stutter or spike.
+// So a gesture only counts when the scroll is clearly growing, never just because an event arrived.
+let pending = false, travelled = 0, lastDelta = 0, rising = 0, peak = 0, fadingSince = null, fadingLow = Infinity;
+const isPinned = () => root.classList.contains('pinned');
+
+function goTo(index) {
+  const target = Math.min(screens.length - 1, Math.max(0, index));
+  scrollTo({ top: target * snaps[0].offsetHeight, behavior: 'instant' });
+  show(target);
+}
+
+function step(direction) {
+  const now = performance.now();
+  if (now - lastStep < COOLDOWN) return;
+  lastStep = now;
+  goTo(shown + direction);
+}
+
+addEventListener('wheel', event => {
+  if (!isPinned() || event.ctrlKey) return; // ctrl + wheel is zoom
+  event.preventDefault();
+  const direction = Math.sign(event.deltaY);
+  if (!direction || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  const delta = Math.abs(event.deltaY);
+  const time = event.timeStamp;
+  const gap = time - lastWheel;
+  const reversed = direction !== lastDirection && delta >= 4;
+  lastWheel = time;
+
+  if (gap > QUIET || reversed) { // maybe a new gesture: wait until it shows it is one
+    pending = true;
+    lastDirection = direction;
+    travelled = 0;
+    rising = 0;
+    if (reversed || gap > LONG_PAUSE) lastDelta = 0;
+  }
+  rising = delta > lastDelta ? rising + 1 : 0;
+  // what is left of an inertia only falls; a swipe climbs, and mouse notches are big and level
+  const growing = rising >= 2 || (delta >= 50 && delta >= lastDelta);
+  lastDelta = delta;
+
+  // a second flick on top of the inertia: it had clearly faded and then climbs for several events
+  const flickAgain = !pending && fadingLow < Infinity && rising >= 3 && delta >= 40 && delta > fadingLow * 4 && time - lastStep > FLICK_GAP;
+
+  if (pending) travelled += delta;
+  if ((pending && growing && travelled >= MIN_TRAVEL) || flickAgain) {
+    pending = false;
+    lastDirection = direction;
+    peak = delta;
+    fadingSince = null;
+    fadingLow = Infinity;
+    step(direction);
+    return;
+  }
+
+  peak = Math.max(peak, delta);
+  if (delta <= peak * FADED) {
+    fadingSince ??= time;
+    if (time - fadingSince > FADED_FOR) fadingLow = Math.min(fadingLow, delta);
+  } else if (fadingLow === Infinity) {
+    fadingSince = null;
+  }
+}, { passive: false });
+
+addEventListener('touchstart', event => {
+  touchStart = event.touches.length === 1 ? event.touches[0].clientY : null;
+}, { passive: true });
+addEventListener('touchmove', event => {
+  if (isPinned() && event.touches.length === 1 && event.cancelable) event.preventDefault();
+}, { passive: false });
+addEventListener('touchend', event => {
+  if (!isPinned() || touchStart === null) return;
+  const distance = touchStart - event.changedTouches[0].clientY;
+  touchStart = null;
+  if (Math.abs(distance) > 40) step(Math.sign(distance));
+}, { passive: true });
+
+addEventListener('keydown', event => {
+  if (!isPinned() || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === ' ' && event.target.closest('button, a')) return; // space presses the button
+  const direction = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': event.shiftKey ? -1 : 1 }[event.key];
+  if (direction) {
+    event.preventDefault();
+    if (!event.repeat) step(direction);
+  } else if (event.key === 'Home' || event.key === 'End') {
+    event.preventDefault();
+    goTo(event.key === 'Home' ? 0 : screens.length - 1);
+  }
+});
+
+addEventListener('focusin', event => {
+  const item = event.target.closest('.step');
+  if (!item || !root.classList.contains('pinned')) return;
+  const r = roles.indexOf(item.closest('.role'));
+  const index = position(r, [...item.parentElement.children].indexOf(item));
+  if (index !== shown) goTo(index);
+});
+
+calm.addEventListener('change', setMode);
+addEventListener('scroll', update, { passive: true });
+addEventListener('resize', () => {
+  if (root.classList.contains('pinned')) scrollTo(0, shown * snaps[0].offsetHeight);
+  update();
+  fitCards();
+});
+setMode();
+document.fonts.ready.then(fitCards); // web fonts change the card heights
+addEventListener('load', fitCards); // and so do the pictures
+
+// Integra CCS background: a fixed grid of dots with circular areas that light up and go dark
+const wave = document.querySelector('.layer.integra canvas');
+const brush = wave.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Each spot is a circle of dots that switches on, holds and switches off, then reappears elsewhere
+const spots = [];
+
+function newSpot(time, index) {
+  return {
+    x: Math.random(), y: Math.random(),          // as a fraction of the screen
+    radius: 70 + Math.random() * 110,
+    start: time + Math.random() * 2500,
+    life: 2800 + Math.random() * 3600,
+    red: index % 3 === 0,
+  };
+}
+
+function glow(spot, time) {
+  const age = (time - spot.start) / spot.life;
+  return age <= 0 || age >= 1 ? 0 : Math.min(1, Math.sin(age * Math.PI) * 1.6);
+}
+
+function drawDots(time) {
+  const width = wave.clientWidth, height = wave.clientHeight, ratio = devicePixelRatio || 1;
+  if (wave.width !== Math.round(width * ratio) || wave.height !== Math.round(height * ratio)) {
+    wave.width = Math.round(width * ratio);
+    wave.height = Math.round(height * ratio);
+  }
+  brush.setTransform(ratio, 0, 0, ratio, 0, 0);
+  brush.clearRect(0, 0, width, height);
+
+  const count = width < 820 ? 4 : 7;
+  for (let i = 0; i < count; i++) {
+    if (!spots[i] || time > spots[i].start + spots[i].life) spots[i] = newSpot(time, i);
+  }
+  const lit = still.matches ? [] : spots.slice(0, count)
+    .map(spot => ({ x: spot.x * width, y: spot.y * height, radius: spot.radius, red: spot.red, on: glow(spot, time) }))
+    .filter(spot => spot.on > 0);
+
+  const gap = width < 820 ? 22 : 28;
+  for (let y = gap / 2; y < height; y += gap) {
+    // a little stronger at the top and bottom, calmer behind the text
+    const edge = Math.abs(y / height - .5) * 2;
+    for (let x = gap / 2; x < width; x += gap) {
+      let light = 0, red = false;
+      for (const spot of lit) {
+        const distance = Math.hypot(x - spot.x, y - spot.y) / spot.radius;
+        if (distance >= 1) continue;
+        const value = spot.on * Math.min(1, (1 - distance) * 2.5); // soft rim
+        if (value > light) { light = value; red = spot.red; }
+      }
+      brush.fillStyle = red && light > .25 ? '#ff5c70' : '#b9bec8';
+      brush.globalAlpha = .06 + edge * .06 + light * .28;
+      brush.beginPath();
+      brush.arc(x, y, 1.2 + light * .9, 0, Math.PI * 2);
+      brush.fill();
+    }
+  }
+}
+
+let drawn = 0;
+function animate(time) {
+  if (root.dataset.theme === 'integra' && time - drawn > (still.matches ? 500 : 32)) {
+    drawn = time;
+    drawDots(time);
+  }
+  requestAnimationFrame(animate);
+}
+drawDots(0);
+requestAnimationFrame(animate);
+
+// Independent projects background: each pass of a light takes a new grid line, speed and pause
+const GRID = 48;
+const lights = [...document.querySelectorAll('.layer.personal i')];
+const random = (min, max) => min + Math.random() * (max - min);
+
+function fly(light) {
+  if (still.matches) return;
+  const across = light.classList.contains('across');
+  const lines = Math.floor((across ? innerHeight : innerWidth) / GRID);
+  const taken = lights.filter(other => other.classList.contains('across') === across).map(other => +other.dataset.line);
+  let line;
+  do line = Math.floor(random(1, lines)); while (taken.includes(line) && lines > 4);
+  light.dataset.line = line;
+  light.style[across ? 'top' : 'left'] = `${line * GRID}px`;
+
+  const length = 180; // px, matches the CSS
+  const end = (across ? innerWidth : innerHeight) + length;
+  light.animate(
+    { translate: across ? ['0 0', `${end}px 0`] : ['0 0', `0 ${end}px`] },
+    { duration: random(5000, 18000), delay: random(300, 6000), easing: 'linear' }
+  ).onfinish = () => fly(light);
+}
+lights.forEach(fly);
+still.addEventListener('change', () => lights.forEach(light => {
+  light.getAnimations().forEach(animation => animation.cancel());
+  fly(light);
+}));
+</script>
+</body>
+</html>
